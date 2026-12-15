@@ -321,7 +321,10 @@
                     </tr>
                     <tr v-for="e in entries" :key="e.id">
                         <td class="text-center">{{ e.g }}</td>
-                        <td>{{ e.n || '—' }}</td>
+                        <td>
+                            {{ e.n || '—' }}
+                            <img v-if="isBgGroup(e.n)" src="https://flagcdn.com/w20/bg.png" width="16" height="11" alt="BG" :title="t.bgGroupTitle || 'BG'" style="margin-left:4px;vertical-align:baseline;">
+                        </td>
                         <td class="hash-col text-secondary" style="cursor:pointer;" :title="e.h" @click="copyToClipboard(e.h)">{{ e.h || '—' }}</td>
                         <td class="text-center">{{ e.fc }}</td>
                         <td class="text-center">{{ formatBytes(e.sz) }}</td>
@@ -422,6 +425,14 @@
     function buildml(hash) {
         return atob(PREFIX) + hash + atob(SUFFIX);
     }
+
+    const BG_GROUP_SUFFIXES = [
+        'din', 'cmrg', 'deflate', 'hud', 'sparks', 'fgt', 'war', 'siso', 'reflux',
+        'evo', 'yol0w', 'publichd', 'hdmaniacs', 'warhd', 'playnow', 'hs0', 'ift',
+        'crimes', 'esir', 'ffe', 'tukco', '4play', 'viethd', 'framestor', 'lycan',
+        'adblue', 'zmn', 'geckos', 'slss', 'slzd', 'nip', 'public3d', 'chd', 'kings',
+        'minihd', 'cint', 'siem', 'rrgroup', 'avs', 'hdchina', 'dd', 'god', 'asa'
+    ];
 
 
     const { createApp } = Vue;
@@ -559,6 +570,12 @@
 			
             entryLink(e) {
                 return `magnet:?xt=urn:btih:${e.h}&dn=${e.n}`;
+            },
+
+            isBgGroup(name) {
+                if (!name) return false;
+                const lower = name.toLowerCase();
+                return BG_GROUP_SUFFIXES.some(suffix => lower.endsWith(suffix));
             },
 
             async checkAdmin() {
