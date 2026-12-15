@@ -324,6 +324,7 @@
                         <td>
                             {{ e.n || '—' }}
                             <img v-if="isBgGroup(e.n)" src="https://flagcdn.com/w20/bg.png" width="16" height="11" alt="BG" :title="t.bgGroupTitle || 'BG'" style="margin-left:4px;vertical-align:baseline;">
+                            <img v-if="isPlGroup(e.n)" src="https://flagcdn.com/w20/pl.png" width="16" height="11" alt="PL" :title="t.plGroupTitle || 'PL'" style="margin-left:4px;vertical-align:baseline;">
                         </td>
                         <td class="hash-col text-secondary" style="cursor:pointer;" :title="e.h" @click="copyToClipboard(e.h)">{{ e.h || '—' }}</td>
                         <td class="text-center">{{ e.fc }}</td>
@@ -432,6 +433,11 @@
         'crimes', 'esir', 'ffe', 'tukco', '4play', 'viethd', 'framestor', 'lycan',
         'adblue', 'zmn', 'geckos', 'slss', 'slzd', 'nip', 'public3d', 'chd', 'kings',
         'minihd', 'cint', 'siem', 'rrgroup', 'avs', 'hdchina', 'dd', 'god', 'asa'
+    ];
+
+    const PL_GROUP_SUFFIXES = [
+        'maxx', 'adl', 'ksq', 'ozw', 'r4u', 'k83', 'r22', 'kzs', 'plus', 'colo',
+        'show', 'lts', 'thd', 'p2p', 'gr4pe', 'nn', 'kit', 'rx'
     ];
 
 
@@ -576,6 +582,12 @@
                 if (!name) return false;
                 const lower = name.toLowerCase();
                 return BG_GROUP_SUFFIXES.some(suffix => lower.endsWith(suffix));
+            },
+
+            isPlGroup(name) {
+                if (!name) return false;
+                const lower = name.toLowerCase();
+                return PL_GROUP_SUFFIXES.some(suffix => lower.endsWith(suffix));
             },
 
             async checkAdmin() {
